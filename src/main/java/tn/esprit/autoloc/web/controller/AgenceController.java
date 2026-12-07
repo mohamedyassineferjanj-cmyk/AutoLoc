@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.domain.Agence;
@@ -48,5 +49,19 @@ public class AgenceController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable("id") Long id) {
         agenceService.deleteById(id);
+    }
+
+    // ======================= Atelier Keyword =======================
+
+    // 4. GET /api/agences/recherche/ville?ville=Tunis
+    @GetMapping("/recherche/ville")
+    public List<Agence> findByVille(@RequestParam("ville") String ville) {
+        return agenceService.findByVille(ville);
+    }
+
+    // 7. GET /api/agences/recherche/nom-termine?suffixe=Sfax
+    @GetMapping("/recherche/nom-termine")
+    public List<Agence> findByNomSeTerminantPar(@RequestParam("suffixe") String suffixe) {
+        return agenceService.findByNomSeTerminantPar(suffixe);
     }
 }

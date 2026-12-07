@@ -5,12 +5,15 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.repository.IEquipementRepository;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -103,5 +106,86 @@ public class VehiculeServiceImpl implements IVehiculeService {
     private Equipement findEquipement(Long idEquipement) {
         return equipementRepository.findById(idEquipement)
                 .orElseThrow(() -> new EntityNotFoundException("Equipement introuvable : id = " + idEquipement));
+    }
+
+    // ======================= Atelier Keyword =======================
+    // Lecture seule : readOnly = true évite au contexte de persistance de surveiller les entités.
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> findByMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> findByCategorie(CategorieVehicule categorie) {
+        return vehiculeRepository.findByCategorie(categorie);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> findDisponibles() {
+        return vehiculeRepository.findByStatut(StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> findByMarqueContenant(String fragment) {
+        return vehiculeRepository.findByMarqueContainingIgnoreCase(fragment);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> findByModeleCommencantPar(String prefixe) {
+        return vehiculeRepository.findByModeleStartingWith(prefixe);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> findByTarifSuperieurA(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> findByTarifInferieurA(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierLessThan(tarif);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> findByTarifSuperieurOuEgalA(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThanEqual(tarif);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> findDisponiblesParMarque(String marque) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> findByCategorieOu(CategorieVehicule c1, CategorieVehicule c2) {
+        return vehiculeRepository.findByCategorieOrCategorie(c1, c2);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> findByMarqueEtTarifInferieurA(String marque, BigDecimal tarif) {
+        return vehiculeRepository.findByMarqueAndTarifJournalierLessThan(marque, tarif);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> findDisponiblesTriesParTarifCroissant() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> findAllTriesParTarifDecroissant() {
+        return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
     }
 }

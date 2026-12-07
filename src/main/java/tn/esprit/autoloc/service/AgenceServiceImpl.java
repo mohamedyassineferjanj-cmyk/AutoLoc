@@ -54,4 +54,18 @@ public class AgenceServiceImpl implements IAgenceService {
         }
         agenceRepository.deleteById(id);
     }
+
+    // ======================= Atelier Keyword =======================
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Agence> findByVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Agence> findByNomSeTerminantPar(String suffixe) {
+        return agenceRepository.findByNomEndingWith(suffixe);
+    }
 }

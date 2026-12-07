@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.web.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -9,12 +10,14 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.service.IReservationService;
 import tn.esprit.autoloc.web.dto.ReservationResponseDto;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -56,5 +59,21 @@ public class ReservationController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable("id") Long id) {
         reservationService.deleteById(id);
+    }
+
+    // ======================= Atelier Keyword =======================
+
+    // 14. GET /api/reservations/recherche/debut-apres?date=2026-12-05
+    @GetMapping("/recherche/debut-apres")
+    public List<ReservationResponseDto> findByDateDebutApres(
+            @RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.findByDateDebutApres(date);
+    }
+
+    // 15. GET /api/reservations/recherche/fin-avant?date=2026-12-08
+    @GetMapping("/recherche/fin-avant")
+    public List<ReservationResponseDto> findByDateFinAvant(
+            @RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.findByDateFinAvant(date);
     }
 }

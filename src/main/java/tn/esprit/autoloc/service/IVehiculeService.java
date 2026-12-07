@@ -1,8 +1,10 @@
 package tn.esprit.autoloc.service;
 
-import java.util.List;
-
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
+
+import java.math.BigDecimal;
+import java.util.List;
 
 public interface IVehiculeService {
 
@@ -28,4 +30,32 @@ public interface IVehiculeService {
 
     /** Retire l'équipement du véhicule (ligne supprimée de vehicule_equipement). */
     Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement);
+
+    // ----- Atelier Keyword -----
+
+    List<Vehicule> findByMarque(String marque);                                     // 1
+
+    List<Vehicule> findByCategorie(CategorieVehicule categorie);                    // 2
+
+    List<Vehicule> findDisponibles();                                                // 3
+
+    List<Vehicule> findByMarqueContenant(String fragment);                           // 5
+
+    List<Vehicule> findByModeleCommencantPar(String prefixe);                        // 6
+
+    List<Vehicule> findByTarifSuperieurA(BigDecimal tarif);                          // 8
+
+    List<Vehicule> findByTarifInferieurA(BigDecimal tarif);                          // 9
+
+    List<Vehicule> findByTarifSuperieurOuEgalA(BigDecimal tarif);                    // 10
+
+    List<Vehicule> findDisponiblesParMarque(String marque);                          // 11
+
+    List<Vehicule> findByCategorieOu(CategorieVehicule c1, CategorieVehicule c2);    // 12
+
+    List<Vehicule> findByMarqueEtTarifInferieurA(String marque, BigDecimal tarif);   // 13
+
+    List<Vehicule> findDisponiblesTriesParTarifCroissant();                          // 17
+
+    List<Vehicule> findAllTriesParTarifDecroissant();                                // 18
 }

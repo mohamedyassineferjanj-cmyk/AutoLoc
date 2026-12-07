@@ -35,6 +35,12 @@ public class RestExceptionHandler {
         return pd;
     }
 
+    // paramètre incohérent (ex. date de début après la date de fin) -> 400 Bad Request
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ProblemDetail handleArgumentInvalide(IllegalArgumentException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+    }
+
     // règle métier non respectée (employé déjà affecté, équipement déjà installé...) -> 409 Conflict
     @ExceptionHandler(IllegalStateException.class)
     public ProblemDetail handleRegleMetier(IllegalStateException ex) {

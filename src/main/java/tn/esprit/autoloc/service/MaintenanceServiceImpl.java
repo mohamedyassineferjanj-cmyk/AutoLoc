@@ -7,6 +7,7 @@ import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.repository.IMaintenanceRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -52,5 +53,17 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
             throw new EntityNotFoundException("Maintenance introuvable : id = " + id);
         }
         maintenanceRepository.deleteById(id);
+    }
+
+    // ======================= Atelier Keyword =======================
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Maintenance> findByDateFinEntre(LocalDate debut, LocalDate fin) {
+        if (debut.isAfter(fin)) {
+            // BETWEEN avec des bornes inversées renvoie toujours une liste vide : on le signale
+            throw new IllegalArgumentException("La date de début doit précéder la date de fin");
+        }
+        return maintenanceRepository.findByDateFinBetween(debut, fin);
     }
 }

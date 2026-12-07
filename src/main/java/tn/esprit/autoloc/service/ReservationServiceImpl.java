@@ -10,6 +10,7 @@ import tn.esprit.autoloc.repository.IReservationRepository;
 import tn.esprit.autoloc.web.dto.ReservationResponseDto;
 import tn.esprit.autoloc.web.mapper.ReservationMapper;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -74,5 +75,19 @@ public class ReservationServiceImpl implements IReservationService {
             throw new EntityNotFoundException("Client introuvable : id = " + idClient);
         }
         return reservationMapper.toResponseDtoList(reservationRepository.findByClient_IdClient(idClient));
+    }
+
+    // ======================= Atelier Keyword =======================
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDto> findByDateDebutApres(LocalDate date) {
+        return reservationMapper.toResponseDtoList(reservationRepository.findByDateDebutAfter(date));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDto> findByDateFinAvant(LocalDate date) {
+        return reservationMapper.toResponseDtoList(reservationRepository.findByDateFinBefore(date));
     }
 }
