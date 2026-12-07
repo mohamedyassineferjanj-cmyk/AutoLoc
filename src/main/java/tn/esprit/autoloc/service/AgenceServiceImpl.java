@@ -68,4 +68,12 @@ public class AgenceServiceImpl implements IAgenceService {
     public List<Agence> findByNomSeTerminantPar(String suffixe) {
         return agenceRepository.findByNomEndingWith(suffixe);
     }
+
+    // ======================= Atelier JPQL =======================
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Object[]> countVehiculesByAgence() {
+        return agenceRepository.countVehiculesByAgence();
+    }
 }

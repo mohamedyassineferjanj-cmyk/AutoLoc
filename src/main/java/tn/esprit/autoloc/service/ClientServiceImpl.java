@@ -75,4 +75,12 @@ public class ClientServiceImpl implements IClientService {
     public ClientResponseDto getClientById(Long id) {
         return clientMapper.toResponseDto(findById(id)); // 404 si introuvable (findById)
     }
+
+    // ======================= Atelier JPQL =======================
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Object[]> countReservationsByClient() {
+        return clientRepository.countReservationsByClient();
+    }
 }

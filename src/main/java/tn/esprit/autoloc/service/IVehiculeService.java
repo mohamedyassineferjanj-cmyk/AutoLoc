@@ -2,6 +2,7 @@ package tn.esprit.autoloc.service;
 
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.web.dto.VehiculeDto;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -58,4 +59,8 @@ public interface IVehiculeService {
     List<Vehicule> findDisponiblesTriesParTarifCroissant();                          // 17
 
     List<Vehicule> findAllTriesParTarifDecroissant();                                // 18
+
+    // ----- Atelier JPQL -----
+
+    List<VehiculeDto> getVehiculesByAgence(Long idAgence);   // 1
 }

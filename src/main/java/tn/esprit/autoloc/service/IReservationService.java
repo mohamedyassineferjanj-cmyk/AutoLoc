@@ -29,4 +29,8 @@ public interface IReservationService {
     List<ReservationResponseDto> findByDateDebutApres(LocalDate date);   // 14
 
     List<ReservationResponseDto> findByDateFinAvant(LocalDate date);     // 15
+
+    // ----- Atelier JPQL -----
+
+    List<ReservationResponseDto> getReservationsByClientJpql(Long idClient);   // 2
 }

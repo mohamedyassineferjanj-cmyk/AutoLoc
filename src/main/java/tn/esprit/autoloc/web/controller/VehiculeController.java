@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.IVehiculeService;
+import tn.esprit.autoloc.web.dto.VehiculeDto;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -157,5 +158,13 @@ public class VehiculeController {
     @GetMapping("/recherche/tarif-decroissant")
     public List<Vehicule> findAllTriesParTarifDecroissant() {
         return vehiculeService.findAllTriesParTarifDecroissant();
+    }
+
+    // ======================= Atelier JPQL =======================
+
+    // 1. GET /api/vehicules/jpql/agence/1
+    @GetMapping("/jpql/agence/{idAgence}")
+    public List<VehiculeDto> getVehiculesByAgence(@PathVariable("idAgence") Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
     }
 }

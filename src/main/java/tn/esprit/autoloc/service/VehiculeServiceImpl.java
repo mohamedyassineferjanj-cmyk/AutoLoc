@@ -12,6 +12,7 @@ import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.repository.IEquipementRepository;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
+import tn.esprit.autoloc.web.dto.VehiculeDto;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -187,5 +188,16 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Transactional(readOnly = true)
     public List<Vehicule> findAllTriesParTarifDecroissant() {
         return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
+    }
+
+    // ======================= Atelier JPQL =======================
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDto> getVehiculesByAgence(Long idAgence) {
+        if (!agenceRepository.existsById(idAgence)) {
+            throw new EntityNotFoundException("Agence introuvable : id = " + idAgence); // 404, pas une liste vide
+        }
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
     }
 }

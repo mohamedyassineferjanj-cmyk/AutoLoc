@@ -90,4 +90,16 @@ public class ReservationServiceImpl implements IReservationService {
     public List<ReservationResponseDto> findByDateFinAvant(LocalDate date) {
         return reservationMapper.toResponseDtoList(reservationRepository.findByDateFinBefore(date));
     }
+
+    // ======================= Atelier JPQL =======================
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDto> getReservationsByClientJpql(Long idClient) {
+        if (!clientRepository.existsById(idClient)) {
+            throw new EntityNotFoundException("Client introuvable : id = " + idClient);
+        }
+        // Le repository renvoie des entités Reservation ; on les convertit en DTO pour l'API
+        return reservationMapper.toResponseDtoList(reservationRepository.getReservationsByClient(idClient));
+    }
 }

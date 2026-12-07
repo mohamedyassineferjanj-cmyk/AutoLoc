@@ -23,4 +23,8 @@ public interface IClientService {
     ClientResponseDto addClient(ClientRequestDto dto);
 
     ClientResponseDto getClientById(Long id);
+
+    // ----- Atelier JPQL -----
+
+    List<Object[]> countReservationsByClient();   // 4
 }

@@ -54,4 +54,12 @@ public class ClientController {
     public void deleteById(@PathVariable("id") Long id) {
         clientService.deleteById(id);
     }
+
+    // ======================= Atelier JPQL =======================
+
+    // 4. GET /api/clients/jpql/nb-reservations  ->  [[1, "Mansour", "Leila", 2], [2, "Jebali", "Omar", 0]]
+    @GetMapping("/jpql/nb-reservations")
+    public List<Object[]> countReservationsByClient() {
+        return clientService.countReservationsByClient();
+    }
 }

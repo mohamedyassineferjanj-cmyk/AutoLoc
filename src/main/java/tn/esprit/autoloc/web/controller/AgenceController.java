@@ -64,4 +64,12 @@ public class AgenceController {
     public List<Agence> findByNomSeTerminantPar(@RequestParam("suffixe") String suffixe) {
         return agenceService.findByNomSeTerminantPar(suffixe);
     }
+
+    // ======================= Atelier JPQL =======================
+
+    // 3. GET /api/agences/jpql/nb-vehicules  ->  [[1, "AutoLoc Tunis", 2], [2, "AutoLoc Sfax", 1], ...]
+    @GetMapping("/jpql/nb-vehicules")
+    public List<Object[]> countVehiculesByAgence() {
+        return agenceService.countVehiculesByAgence();
+    }
 }

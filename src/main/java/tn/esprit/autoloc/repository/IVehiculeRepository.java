@@ -1,9 +1,12 @@
 package tn.esprit.autoloc.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.web.dto.VehiculeDto;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -62,4 +65,17 @@ public interface IVehiculeRepository extends JpaRepository<Vehicule, Long> {
 
     // 18. ORDER BY tarif_journalier DESC   ("All" + "By" vide : pas de condition WHERE)
     List<Vehicule> findAllByOrderByTarifJournalierDesc();
+
+    // ======================= Atelier JPQL =======================
+    // JPQL : on interroge les ENTITÉS et leurs attributs Java (v.agence.idAgence),
+    // pas les tables et colonnes SQL (vehicule.agence_id).
+
+    // 1. Véhicules d'une agence donnée, renvoyés en DTO.
+    // "SELECT new" : JPQL appelle le constructeur de VehiculeDto pour chaque ligne.
+    // - le nom de la classe doit être COMPLET (avec le package) ;
+    // - l'ordre (marque, immatriculation, modele) doit être celui du constructeur.
+    // Avantage : seules ces 3 colonnes sont lues en base, pas tout le véhicule.
+    @Query("SELECT new tn.esprit.autoloc.web.dto.VehiculeDto(v.marque, v.immatriculation, v.modele) "
+            + "FROM Vehicule v WHERE v.agence.idAgence = :idAgence")
+    List<VehiculeDto> getVehiculesByAgence(@Param("idAgence") Long idAgence);
 }

@@ -21,4 +21,8 @@ public interface IAgenceService {
     List<Agence> findByVille(String ville);                 // 4
 
     List<Agence> findByNomSeTerminantPar(String suffixe);   // 7
+
+    // ----- Atelier JPQL -----
+
+    List<Object[]> countVehiculesByAgence();   // 3
 }
